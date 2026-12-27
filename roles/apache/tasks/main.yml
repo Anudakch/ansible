@@ -1,0 +1,34 @@
+---
+ - name: Apche server configure.
+   ansible.builtin.dnf:
+      name: 
+        - httpd
+        - firewalld
+      state: present
+ - name: httpd started.
+   ansible.builtin.service:
+      name: httpd
+      state: started
+      enabled: true
+      
+ - name: fireall started.
+   ansible.builtin.service:
+      name: firewalld
+      state: started
+      enabled: true
+      
+ - name: Copying jinja file.
+   ansible.builtin.template:
+      src: index.j2
+      dest: /var/www/html/index.html
+   notify: service manage
+
+ - name: Filrewalld manage.
+   ansible.posix.firewalld:
+      service: http
+      state: enabled
+      permanent: true
+      immediate: true
+
+      
+   

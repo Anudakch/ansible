@@ -1,0 +1,5 @@
+---
+ - name: service manage
+   ansible.builtin.service:
+      name: httpd
+      state: restarted
