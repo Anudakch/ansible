@@ -5,7 +5,7 @@
    tasks: 
       - name: FIle createing..
         ansible.builtin.file:
-           path: /mnt/local1.{50..2..2}
+           path: /mnt/local1.50
            state: touch
         register: outputs   
       - name: output of files.
