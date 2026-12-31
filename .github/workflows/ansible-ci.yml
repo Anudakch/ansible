@@ -47,4 +47,4 @@ jobs:
             -i "${SSH_HOST}," \
             -u "$SSH_USER" \
             --private-key ~/.ssh/github_ansible_key \
-            -m ansible.builtin.ping    
+             remote_test.yml
