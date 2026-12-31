@@ -53,7 +53,7 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
         run: |
           ansible-playbook \
-            -i inventory.ini \
+            -i "${SSH_HOST}," \
             -u "$SSH_USER" \
             --private-key ~/.ssh/github_ansible_key \
               webserver.yml
