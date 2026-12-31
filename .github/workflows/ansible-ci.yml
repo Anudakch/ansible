@@ -47,5 +47,4 @@ jobs:
             -i "${SSH_HOST}," \
             -u "$SSH_USER" \
             --private-key ~/.ssh/github_ansible_key \
-            -e 'ansible_ssh_common_args=-o StrictHostKeyChecking=yes' \
             -m ansible.builtin.ping    
