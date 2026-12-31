@@ -18,4 +18,14 @@
       - name: Create index.html
         ansible.builtin.copy:
           dest: /var/www/html/index.html
-          content: "<h1>Welcome to the Webserver!</h1>"        
+          content: "<h1>Welcome to the Webserver!</h1>"
+
+      - name: Verify Website
+        ansible.builtin.uri:
+          url: http://localhost
+          status_code: 200
+        register: website_status
+
+      - name: Display HTTP Status
+        ansible.builtin.debug:
+          msg: "Website HTTP Status: {{ website_status.status }}"            
