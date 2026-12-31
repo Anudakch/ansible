@@ -21,3 +21,6 @@ jobs:
       - name: Check Ansible Syntax
         run: |
           ansible-playbook -i localhost, -c local test.yml --syntax-check
+      - name: Execute Ansible Playbook
+        run: |
+          ansible-playbook -i localhost, -c local test.yml    
