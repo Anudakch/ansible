@@ -18,10 +18,10 @@ jobs:
         run: python -m pip install ansible-core
 
       - name: Check Syntax
-        run: ansible-playbook -i localhost, -c local test.yml --syntax-check
+        run: ansible-playbook -i localhost, -c local yum_repository.yml --syntax-check
 
       - name: Execute Local Test
-        run: ansible-playbook -i localhost, -c local test.yml
+        run: ansible-playbook -i localhost, -c local yum_repository.yml 
 
   ansible-deploy:
     needs: ansible-test
