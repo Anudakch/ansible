@@ -56,4 +56,5 @@ jobs:
             -i "${SSH_HOST}," \
             -u "$SSH_USER" \
             --private-key ~/.ssh/github_ansible_key \
-              webserver.yml
+              yum_repository.yml
+
