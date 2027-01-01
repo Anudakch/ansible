@@ -10,15 +10,15 @@
          name: EX294
          description: EX@24
          baseurl: file:///mnt/baseOS
-         gpgcheck: 0
-         gpgkey: 0
-         enabled: 1
+         gpgcheck: false
+         gpgkey: false
+         enabled: true
 
      - name: add AppStream repository
-       ansible.builtin.dnf:
+       ansible.builtin.dnf_repository:
          name: EX295-AppStream
          description: EX@24-AppStream
          baseurl: file:///mnt/appstream
-         gpgcheck: 0
-         gpgkey: 0
-         enabled: 1  
+         gpgcheck: false
+         gpgkey: false
+         enabled: true
