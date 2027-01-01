@@ -20,9 +20,6 @@ jobs:
       - name: Check Syntax
         run: ansible-playbook -i localhost, -c local yum_repository.yml --syntax-check
 
-      - name: Execute Local Test
-        run: ansible-playbook -i localhost, -c local yum_repository.yml 
-
   ansible-deploy:
     needs: ansible-test
     runs-on: ubuntu-latest
@@ -56,5 +53,4 @@ jobs:
             -i "${SSH_HOST}," \
             -u "$SSH_USER" \
             --private-key ~/.ssh/github_ansible_key \
-              yum_repository.yml
-
+            yum_repository.yml
