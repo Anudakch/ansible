@@ -9,16 +9,16 @@
        ansible.builtin.yum_repository:
          name: EX294
          description: EX@24
-         baseurl: http://download.example.com/pub/EX294/
-         gpgcheck: yes
-         gpgkey: http://download.example.com/pub/EX294/RPM-GPG-key-EX294
+         baseurl: file:///mnt/baseOS
+         gpgcheck: no
+         gpgkey: no
          enabled: yes
 
      - name: add AppStream repository
        ansible.builtin.dnf:
          name: EX295-AppStream
          description: EX@24-AppStream
-         baseurl: http://download.example.com/pub/EX295-AppStream/
-         gpgcheck: yes
-         gpgkey: http://download.example.com/pub/EX295-AppStream/RPM-GPG-key-EX295-AppStream
+         baseurl: file:///mnt/appstream
+         gpgcheck: no
+         gpgkey: no
          enabled: yes    
